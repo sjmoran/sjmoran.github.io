@@ -335,6 +335,127 @@ strong {
   accent-color: var(--accent);
 }
 
+#charges {
+  display: block;
+  width: 100%;
+  aspect-ratio: 25 / 14;
+  max-width: calc(var(--hero-w, 22.5rem) * 1.6);
+  margin: 0 auto;
+}
+
+.charges-legend,
+.charges-presets,
+.charges-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  margin: 0.4rem auto;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.charges-legend li,
+.charges-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.charges-key {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.charges-key-min { border-radius: 50%; background: #1f6f6a; }
+.charges-key-saddle { background: linear-gradient(45deg, transparent 40%, #c2501d 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, #c2501d 40% 60%, transparent 60%); }
+.charges-key-degenerate { width: 0.6rem; height: 0.6rem; margin: 0 0.08rem; background: #5d4a7a; transform: rotate(45deg); }
+.charges-key-source { border-radius: 50%; background: #222; }
+
+.charges-status {
+  max-width: 36rem;
+  min-height: 3em;
+  margin: 0.3rem auto 0.2rem;
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.charges-controls .hero-control input {
+  width: 9rem;
+}
+
+.charges-controls .hero-control {
+  align-items: flex-start;
+  line-height: 1.6;
+}
+
+.charges-range {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.95rem;
+}
+
+.charges-ticks span {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.72rem;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+/* Native range thumbs inset the track by about half a thumb (8px) at each end. */
+.charges-ticks span:first-child { left: calc(8px + (100% - 16px) / 3); }
+.charges-ticks span:last-child { left: calc(8px + (100% - 16px) * 2 / 3); }
+
+.charges-presets button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #bfc3c5;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.charges-presets button:hover,
+.charges-presets button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.charges-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1rem;
+  margin: 0.3rem auto;
+  padding: 0;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  counter-reset: eq;
+  list-style: none;
+}
+
+.charges-list li::before {
+  counter-increment: eq;
+  content: counter(eq) ".";
+  font-weight: 700;
+}
+
+.charges-list li:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .hero-figure figcaption {
   max-width: 39rem;
   margin: 0.3rem auto 0;

@@ -28,7 +28,33 @@ title: Sean Moran
       <figcaption>One training image, tiger in grass, stores its regions as points in feature space with a Gaussian bump on each. A generated region is one of those points plus random noise, so the dots fill in the bumps. Click to draw one, double-click to clear. In my <a href="/pdfs/bscrm_bmvc_paper.pdf">BMVC 2011</a> paper with Victor Lavrenko, a peakier, heavier-tailed bump raised annotation F1 on Corel from 17% to 23%.</figcaption>
       <a class="scroll-cue" href="#recently">Recently ↓</a>
     </figure>
-    <script>(function () { var f = document.querySelectorAll('.hero-figure'), k = Math.floor(Math.random() * f.length); for (var i = 0; i < f.length; i++) f[i].hidden = i !== k; })();</script>
+    <figure class="hero-figure" hidden>
+      <p class="hero-title">Animated research: three-charge equilibria</p>
+      <canvas id="charges" aria-label="Contour map of the potential of three positive charges at the corners of a triangle, with each equilibrium point marked by type. The list below the controls gives each equilibrium's type and coordinates." aria-describedby="charges-status" role="img"></canvas>
+      <ul class="charges-legend" aria-hidden="true">
+        <li><span class="charges-key charges-key-min"></span>minimum</li>
+        <li><span class="charges-key charges-key-saddle"></span>saddle</li>
+        <li><span class="charges-key charges-key-degenerate"></span>degenerate</li>
+        <li><span class="charges-key charges-key-source"></span>charge</li>
+      </ul>
+      <p id="charges-status" class="charges-status" aria-live="polite"></p>
+      <div class="charges-controls">
+        <label class="hero-control" for="charges-alpha">Exponent α <input id="charges-alpha" type="range" min="0.1" max="3" step="0.01" value="0.5"> <span id="charges-alpha-val">0.50</span></label>
+        <label class="hero-control" for="charges-q">Apex charge q <span class="charges-range"><input id="charges-q" type="range" min="0" max="300" step="1" value="150"><span class="charges-ticks" aria-hidden="true"><span>q<sub>h</sub></span><span>q<sub>*</sub></span></span></span> <span id="charges-q-val"></span></label>
+      </div>
+      <div id="charges-presets" class="charges-presets" role="group" aria-label="Presets for the apex charge">
+        <button type="button" data-u="20" aria-pressed="false">2: weak q</button>
+        <button type="button" data-u="100" aria-pressed="false">q = q<sub>h</sub></button>
+        <button type="button" data-u="150" aria-pressed="false">4 equilibria</button>
+        <button type="button" data-u="200" aria-pressed="false">q = q<sub>*</sub></button>
+        <button type="button" data-u="280" aria-pressed="false">2: strong q</button>
+        <button type="button" data-reset>Reset</button>
+      </div>
+      <ol id="charges-list" class="charges-list" aria-label="Equilibrium points"></ol>
+      <figcaption>Equilibria are where the forces cancel. Minima and saddles are classified within the plane. Two charges of 1 sit at the base and a charge q at the apex, each with potential q/r<sup>2α</sup>; α = 0.5 gives the ordinary Coulomb 1/r. Three positive charges can have at most four equilibria, and when four occur there is one minimum and three saddles. Slide q to watch points appear, merge and disappear at q<sub>h</sub> and q<sub>*</sub>. The theorem covers every α &gt; 0; the slider explores 0.1 to 3, and the positions shown are computed numerically. From my <a href="/research/riesz-charges/">2026 manuscript</a> with Francesco Cordella.</figcaption>
+      <a class="scroll-cue" href="#recently">Recently ↓</a>
+    </figure>
+    <script>(function () { var f = document.querySelectorAll('.hero-figure'), h = location.hash.slice(1), t = h && document.getElementById(h), k = -1; for (var i = 0; i < f.length; i++) if (t && f[i].contains(t)) k = i; if (k < 0) k = Math.floor(Math.random() * f.length); for (i = 0; i < f.length; i++) f[i].hidden = i !== k; })();</script>
   </header>
 
   <section class="content-section" aria-labelledby="recently">
@@ -150,3 +176,5 @@ title: Sean Moran
 <script src="/assets/js/simplex.js?v={{ site.github.build_revision }}" defer></script>
 <script src="/assets/js/genmodel.js?v={{ site.github.build_revision }}" defer></script>
 <script src="/assets/js/kde.js?v={{ site.github.build_revision }}" defer></script>
+<script src="/assets/js/charges-math.js?v={{ site.github.build_revision }}" defer></script>
+<script src="/assets/js/charges.js?v={{ site.github.build_revision }}" defer></script>
