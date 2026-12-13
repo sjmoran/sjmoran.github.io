@@ -7,7 +7,7 @@ permalink: /research/
 <article class="research-page">
   <header class="page-header">
     <h1>Research</h1>
-    <p>My work is organised around three recurring problems.</p>
+    <p>My work is organised around three recurring problems, with a side interest in mathematics.</p>
   </header>
 
   <section class="research-theme" aria-labelledby="retrieval-heading">
@@ -40,6 +40,14 @@ permalink: /research/
       <li><span>ICPR 2020</span><a href="https://arxiv.org/abs/1911.13175" target="_blank" rel="noopener">CURL: Neural Curve Layers for Global Image Enhancement</a></li>
       <li><span>ECCV 2020</span><a href="https://arxiv.org/abs/2007.09187" target="_blank" rel="noopener">Low-light video enhancement using synthetic data</a></li>
       <li><span>WACV 2024</span><a href="https://arxiv.org/abs/2204.12495" target="_blank" rel="noopener">Privacy against inversion attacks in federated learning</a></li>
+    </ul>
+  </section>
+
+  <section class="research-theme" aria-labelledby="maths-heading">
+    <h2 id="maths-heading">Mathematics</h2>
+    <p>With Francesco Cordella I proved that three positive charges have at most four equilibrium points, the places where their forces cancel, for every positive Riesz exponent. We also showed that positive charges at the corners of a simplex have at most one local minimum within the space the corners span. The homepage has an <a href="/#charges">interactive version</a> of the three-charge case.</p>
+    <ul class="evidence-list">
+      <li><span>2026</span><a href="/research/riesz-charges/">A sharp four-equilibrium bound for three positive Riesz charges and uniqueness of the minimum on a simplex</a></li>
     </ul>
   </section>
 
