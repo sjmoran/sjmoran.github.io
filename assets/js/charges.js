@@ -193,7 +193,7 @@
     update();
   });
   var rt = 0;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); draw(); }, 120); });
+  window.addEventListener('resize', function () { if (canvas.closest('[hidden]')) return; clearTimeout(rt); rt = setTimeout(function () { size(); draw(); }, 120); });
 
   size();
   update();

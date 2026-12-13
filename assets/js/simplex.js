@@ -212,7 +212,7 @@
     docs = START.map(function (d) { return d.slice(); });
     dirty = true; draw();
   });
-  window.addEventListener('resize', function () { size(); draw(); });
+  window.addEventListener('resize', function () { if (canvas.closest('[hidden]')) return; size(); draw(); });
 
   size();
   draw();

@@ -255,7 +255,7 @@
     var i = ['1', '2', '3'].indexOf(e.key);
     if (i >= 0) touch(i);
   });
-  window.addEventListener('resize', function () { size(); draw(); });
+  window.addEventListener('resize', function () { if (canvas.closest('[hidden]')) return; size(); draw(); });
 
   infer();
   if (mode === 'gen') generate(-1e9);

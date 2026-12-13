@@ -10,26 +10,26 @@ title: Sean Moran
       <p class="lede">I build AI systems for a living. Outside work I try new models and tools as they land, pick a question I can’t stop thinking about, build the smallest thing that answers it, and write up what I find. Lately those questions are mostly about AI safety: systems whose decisions we can explain, and that keep working when the data shifts.</p>
 </div>
     <figure class="hero-figure">
-      <p class="hero-title">Animated research: relevance models</p>
+      <p class="hero-title">Animated research: relevance models <button type="button" class="hero-next" aria-label="Show the next animation">Next →</button></p>
       <canvas id="simplex" aria-label="Interactive triangle: each corner is a word, documents are points, and overlapping hills show which word mixes are likely. A new document follows the pointer; clicking adds it." role="img"></canvas>
       <figcaption>Each corner is a word; every point inside is a mix of the three. Each document sits at its own mix and spreads a little probability around itself, so the hills show what text in the collection looks like. To search, weight each document by how likely it is to have produced the query, blend their mixes into a relevance model, and rank documents by how close they sit to it. Move to try a document, click to add it, double-click to reset. From the 2004 thesis of Victor Lavrenko, my PhD supervisor at Edinburgh, where we worked on image annotation and <a href="/research/">learning to hash</a>.</figcaption>
       <a class="scroll-cue" href="#recently">Recently ↓</a>
     </figure>
     <figure class="hero-figure" hidden>
-      <p class="hero-title">Animated research: image annotation</p>
+      <p class="hero-title">Animated research: image annotation <button type="button" class="hero-next" aria-label="Show the next animation">Next →</button></p>
       <canvas id="genmodel" tabindex="0" aria-label="Interactive graphical model: a hidden theta, one training image, generates three words and three picture regions. Left alone it draws samples; clicking a region, or pressing 1, 2 or 3, makes it guess the words for those regions instead." role="img"></canvas>
       <figcaption>A picture and its caption share a hidden θ: one training image. Left alone, the model picks an image and draws words and regions from it. Click a region to run it backwards: images likely to have produced those regions get more weight, and their captions blend into the words on the left. Here each word is picked on its own; in my <a href="/pdfs/bscrm_bmvc_paper.pdf">BMVC 2011</a> paper with Victor Lavrenko we chose the whole tag set together with a beam search, which recovered more rare words.</figcaption>
       <a class="scroll-cue" href="#recently">Recently ↓</a>
     </figure>
     <figure class="hero-figure" hidden>
-      <p class="hero-title">Animated research: kernel density</p>
+      <p class="hero-title">Animated research: kernel density <button type="button" class="hero-next" aria-label="Show the next animation">Next →</button></p>
       <canvas id="kde" tabindex="0" aria-label="Interactive plot: three region feature vectors from one training image, each with a Gaussian bump. Generated regions appear as dots, each one a training region plus random noise. Click or press Enter to draw one; the slider sets the bump width." role="img"></canvas>
       <label class="hero-control" for="kde-sigma">Bump width σ <input id="kde-sigma" type="range" min="0.02" max="0.2" step="0.01" value="0.07"> <span id="kde-sigma-val">0.07</span></label>
       <figcaption>One training image, tiger in grass, stores its regions as points in feature space with a Gaussian bump on each. A generated region is one of those points plus random noise, so the dots fill in the bumps. Click to draw one, double-click to clear. In my <a href="/pdfs/bscrm_bmvc_paper.pdf">BMVC 2011</a> paper with Victor Lavrenko, a peakier, heavier-tailed bump raised annotation F1 on Corel from 17% to 23%.</figcaption>
       <a class="scroll-cue" href="#recently">Recently ↓</a>
     </figure>
     <figure class="hero-figure" hidden>
-      <p class="hero-title">Animated research: three-charge equilibria</p>
+      <p class="hero-title">Animated research: three-charge equilibria <button type="button" class="hero-next" aria-label="Show the next animation">Next →</button></p>
       <canvas id="charges" aria-label="Contour map of the potential of three positive charges at the corners of a triangle, with each equilibrium point marked by type. The list below the controls gives each equilibrium's type and coordinates." aria-describedby="charges-status" role="img"></canvas>
       <ul class="charges-legend" aria-hidden="true">
         <li><span class="charges-key charges-key-min"></span>minimum</li>
@@ -54,7 +54,33 @@ title: Sean Moran
       <figcaption>Equilibria are where the forces cancel. Minima and saddles are classified within the plane. Two charges of 1 sit at the base and a charge q at the apex, each with potential q/r<sup>2α</sup>; α = 0.5 gives the ordinary Coulomb 1/r. Three positive charges can have at most four equilibria, and when four occur there is one minimum and three saddles. Slide q to watch points appear, merge and disappear at q<sub>h</sub> and q<sub>*</sub>. The theorem covers every α &gt; 0; the slider explores 0.1 to 3, and the positions shown are computed numerically. From my <a href="/research/riesz-charges/">2026 manuscript</a> with Francesco Cordella.</figcaption>
       <a class="scroll-cue" href="#recently">Recently ↓</a>
     </figure>
-    <script>(function () { var f = document.querySelectorAll('.hero-figure'), h = location.hash.slice(1), t = h && document.getElementById(h), k = -1; for (var i = 0; i < f.length; i++) if (t && f[i].contains(t)) k = i; if (k < 0) k = Math.floor(Math.random() * f.length); for (i = 0; i < f.length; i++) f[i].hidden = i !== k; })();</script>
+    <script>
+      // Show one hero figure: a random one on arrival, or the one a #id deep link points into. "Next" cycles
+      // through them. Each widget script initialises only if its figure is visible when it runs, so a
+      // figure shown for the first time gets its script run again.
+      (function () {
+        var f = document.querySelectorAll('.hero-figure'), h = location.hash.slice(1), t = h && document.getElementById(h), k = -1;
+        for (var i = 0; i < f.length; i++) if (t && f[i].contains(t)) k = i;
+        if (k < 0) k = Math.floor(Math.random() * f.length);
+        for (i = 0; i < f.length; i++) { f[i].hidden = i !== k; if (i === k) f[i].dataset.ready = '1'; }
+        function show(n) {
+          var fig = f[n], c = fig.querySelector('canvas');
+          for (var i = 0; i < f.length; i++) f[i].hidden = i !== n;
+          if (!fig.dataset.ready) {
+            fig.dataset.ready = '1';
+            var old = document.querySelector('script[src*="/assets/js/' + c.id + '.js"]');
+            if (old) { var s = document.createElement('script'); s.src = old.src; document.body.appendChild(s); }
+          } else {
+            window.dispatchEvent(new Event('resize'));
+          }
+          fig.querySelector('.hero-next').focus({ preventScroll: true });
+        }
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.hero-next')) return;
+          for (var i = 0; i < f.length; i++) if (!f[i].hidden) return show((i + 1) % f.length);
+        });
+      })();
+    </script>
   </header>
 
   <section class="content-section" aria-labelledby="recently">

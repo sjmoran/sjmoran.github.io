@@ -270,11 +270,32 @@ strong {
 }
 
 .hero-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
   margin: 0 0 0.4rem;
   color: var(--muted);
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.hero-next {
+  flex: none;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid #bfc3c5;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: 0.04em;
+}
+
+.hero-next:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 
 .scroll-cue,

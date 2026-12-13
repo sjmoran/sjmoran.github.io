@@ -117,7 +117,7 @@
     if (sigmaOut) sigmaOut.textContent = sigma.toFixed(2);
     samples = []; last = null; shade = null; dirty = true; draw();
   });
-  window.addEventListener('resize', function () { size(); draw(); });
+  window.addEventListener('resize', function () { if (canvas.closest('[hidden]')) return; size(); draw(); });
 
   size();
   sample(performance.now());
