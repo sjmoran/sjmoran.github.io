@@ -14,7 +14,7 @@ permalink: /research/riesz-charges/
     <h2 id="riesz-summary">Summary</h2>
     <p>For three positive charges, we establish an exact maximum of four equilibrium points for every positive Riesz exponent, including degenerate configurations. More generally, we prove uniqueness and nondegeneracy of local minima for positive charges at the vertices of a simplex.</p>
     <p>An equilibrium is a point where the forces from all the charges cancel. Each charge repels with a force that falls off as a power of distance: the potential of a charge q at squared distance R is q·R<sup>−α</sup>, and α = 1/2 is ordinary Coulomb repulsion. The results hold for every α &gt; 0.</p>
-    <p class="riesz-actions"><a href="/#charges">Explore the interactive</a></p>
+    <p class="riesz-actions"><a href="/#charges">Explore the interactive</a> · <a class="link-pending" aria-disabled="true" title="Not yet online">PDF (coming soon)</a></p>
   </section>
 
   <section class="research-theme" aria-labelledby="riesz-results">
@@ -39,6 +39,7 @@ permalink: /research/riesz-charges/
 
   <nav class="research-next" aria-label="Paper links">
     <a href="/#charges">Explore the interactive</a>
+    <a class="link-pending" aria-disabled="true" title="Not yet online">PDF (coming soon)</a>
     <a href="/publications/">All publications</a>
     <a href="/research/">Research</a>
   </nav>
