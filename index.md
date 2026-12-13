@@ -8,6 +8,7 @@ title: Sean Moran
     <div class="hero-text">
       <h1>Hi, I’m Sean.</h1>
       <p class="lede">I build AI systems for a living. Outside work I try new models and tools as they land, pick a question I can’t stop thinking about, build the smallest thing that answers it, and write up what I find. Lately those questions are mostly about AI safety: systems whose decisions we can explain, and that keep working when the data shifts.</p>
+      <p class="speaking">I’m open to speaking invitations from academic and industry conferences in London, unpaid. {% include email.html subject="Speaking invitation" %} me.</p>
 </div>
     <figure class="hero-figure">
       <p class="hero-title">Animated research: relevance models <button type="button" class="hero-next" aria-label="Show the next animation">Next →</button></p>
