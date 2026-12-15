@@ -1172,11 +1172,3 @@ strong {
     color: var(--ink);
   }
 }
-
-/* Placeholder for a link whose target is not online yet: add href when it is. */
-a.link-pending,
-a.link-pending:hover {
-  color: var(--muted);
-  text-decoration: none;
-  cursor: default;
-}
