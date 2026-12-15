@@ -52,7 +52,7 @@ title: Sean Moran
         <button type="button" data-reset>Reset</button>
       </div>
       <ol id="charges-list" class="charges-list" aria-label="Equilibrium points"></ol>
-      <figcaption>Equilibria are where the forces cancel. Minima and saddles are classified within the plane. Two charges of 1 sit at the base and a charge q at the apex, each with potential q/r<sup>2α</sup>; α = 0.5 gives the ordinary Coulomb 1/r. Three positive charges can have at most four equilibria, and when four occur there is one minimum and three saddles. Slide q to watch points appear, merge and disappear at q<sub>h</sub> and q<sub>*</sub>. The theorem covers every α &gt; 0; the slider explores 0.1 to 3, and the positions shown are computed numerically. From my <a href="/research/riesz-charges/">2026 manuscript</a> with Francesco Cordella.</figcaption>
+      <figcaption>Equilibria are where the forces cancel. Minima and saddles are classified within the plane. Two charges of 1 sit at the base and a charge q at the apex, each with potential q/r<sup>2α</sup>; α = 0.5 gives the ordinary Coulomb 1/r. Three positive charges can have at most four equilibria, and when four occur there is one minimum and three saddles. Slide q to watch points appear, merge and disappear at q<sub>h</sub> and q<sub>*</sub>. The theorem covers every α &gt; 0; the slider explores 0.1 to 3, and the positions shown are computed numerically. From my <a href="/research/riesz-charges/">2026 paper</a> with Francesco Cordella.</figcaption>
       <a class="scroll-cue" href="#recently">Recently ↓</a>
     </figure>
     <script>
