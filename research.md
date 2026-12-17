@@ -14,6 +14,7 @@ permalink: /research/
     <h2 id="retrieval-heading">Information retrieval and representation</h2>
     <p>My PhD research studied compact representations for large-scale retrieval: how to preserve useful neighbourhoods while replacing expensive comparisons with a small number of learned bits. I have since applied related ideas to text streams, cross-modal search, source code, and modern embedding systems.</p>
     <ul class="evidence-list">
+      <li><span>TKDE 2026</span><a href="/pdfs/tkde26_pqo_survey_accepted.pdf">Projection, Quantisation, and Organisation: A Survey of Compact-Code Similarity Search</a></li>
       <li><span>2025</span><a href="http://arxiv.org/abs/2510.04127" target="_blank" rel="noopener">Projection and Quantisation: from random projections to the RAG era</a></li>
       <li><span>2019</span><a href="https://www.nowpublishers.com/article/Details/INR-066" target="_blank" rel="noopener">Learning to Hash for Large-Scale Information Retrieval</a></li>
       <li><span>ACL 2014</span><a href="/pdfs/acl14a.pdf">Real-time detection and tracking of events in social media</a></li>
